@@ -1,16 +1,27 @@
-#نمایش یک سوال به کاربر
-print("Who is the best football player?")
+questions = [
+    {
+        "question": "Who is the best football player?",
+        "options" : ["A) Messi", "B) Ronaldo", "C) Neymar", "D) Mbappe"],
+        "answer"  : "B"
+    },
+    {
+        "question": "What is the best car in the world?",
+        "options" : ["A) Benz", "B) Porsche", "C) BMW", "D) Bugatti"],
+        "answer"  : "D"
+    },
+    {
+        "question": "What is the most popular country in the world?",
+        "options" : ["A) Iran", "B) United States", "C) United Kingdom", "D) Germany"],
+        "answer"  : "B"
+    }
+]
 
-#نمایش گزینه ها به کاربر
-print("A) Messi")
-print("B) Ronaldo")
-print("C) Neymar")
-print("D) Mbappe")
-#دریافت گزینه انتخاب شده از کاربر
-user_answer = input("Please enter your choice: ")
-
-#بررسی ورودی کاربر و پرینت درست یا غلط بودن
-if user_answer.upper() == "B":
-    print("Yoohoo!")
-else:
-    print("Oops!")
+for question in questions:
+    print(question["question"])
+    for option in question["options"]:
+        print(option)
+    user_answer = input("Please enter your choice: ")
+    if user_answer.upper() == question["answer"]:
+        print("Yoohoo!")
+    else:
+        print("Oops!")
