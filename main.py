@@ -27,12 +27,12 @@ for question in questions:
     ]
 
     while True:
-        user_answer = input("Please enter one of " + ", ".join(valid_choices) + ": ").strip().upper()
+        user_answer = input(f"Please enter one of {', '.join(valid_choices)}: ").strip().upper()
         if user_answer in valid_choices:
             break
-        print("Invalid choice. Please choose " + ", ".join(valid_choices) + ".")
+        print(f"Invalid choice. Please choose {', '.join(valid_choices)}.")
 
-    if user_answer.upper() == question["answer"]:
+    if user_answer == question["answer"]:
         print("Yoohoo!")
     else:
         print("Oops!")
