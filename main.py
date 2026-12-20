@@ -20,7 +20,18 @@ for question in questions:
     print(question["question"])
     for option in question["options"]:
         print(option)
-    user_answer = input("Please enter your choice: ")
+
+    valid_choices = [
+        option.split(")", 1)[0].strip().upper()
+        for option in question["options"]
+    ]
+
+    while True:
+        user_answer = input("Please enter one of " + ", ".join(valid_choices) + ": ").strip().upper()
+        if user_answer in valid_choices:
+            break
+        print("Invalid choice. Please choose " + ", ".join(valid_choices) + ".")
+
     if user_answer.upper() == question["answer"]:
         print("Yoohoo!")
     else:
