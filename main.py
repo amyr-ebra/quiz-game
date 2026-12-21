@@ -16,6 +16,10 @@ questions = [
     }
 ]
 
+score = 0
+correct_answers = 0
+incorrect_answers = 0
+
 for question in questions:
     print(question["question"])
     for option in question["options"]:
@@ -33,6 +37,20 @@ for question in questions:
         print(f"Invalid choice. Please choose {', '.join(valid_choices)}.")
 
     if user_answer == question["answer"]:
-        print("Yoohoo!")
+        points_earned = 10
+        score += points_earned
+        correct_answers += 1
+        print(f"Correct! Points earned: {points_earned}")
     else:
-        print("Oops!")
+        points_earned = 0
+        incorrect_answers += 1
+        print(f"Incorrect! Points earned: {points_earned}")
+
+    print(f"Current total score: {score}")
+
+maximum_score = len(questions) * 10
+print("\nFinal summary:")
+print(f"Total score: {score}")
+print(f"Maximum possible score: {maximum_score}")
+print(f"Correct answers: {correct_answers}")
+print(f"Incorrect answers: {incorrect_answers}")
