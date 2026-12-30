@@ -49,6 +49,8 @@ players = {
 
 
 while True:
+    surrendered_by = None
+
     for question in questions:
         for player_name, player_stats in players.items():
             print(f"\n{player_name}'s turn:")
@@ -59,10 +61,18 @@ while True:
             valid_choices = get_valid_choices(question["options"])
 
             while True:
-                user_answer = input(f"Please enter one of {', '.join(valid_choices)}: ").strip().upper()
+                user_answer = input(
+                    f"Please enter one of {', '.join(valid_choices)}, or S to surrender: "
+                ).strip().upper()
+                if user_answer == "S":
+                    surrendered_by = player_name
+                    break
                 if user_answer in valid_choices:
                     break
                 print(f"Invalid choice. Please choose {', '.join(valid_choices)}.")
+
+            if surrendered_by is not None:
+                break
 
             is_correct = check_answer(user_answer, question["answer"])
             points_earned = calculate_points(is_correct)
@@ -77,6 +87,9 @@ while True:
 
             print(f"{player_name}'s current total score: {player_stats['score']}")
 
+        if surrendered_by is not None:
+            break
+
     maximum_score = len(questions) * 10
     print("\nFinal summaries:")
     for player_name, player_stats in players.items():
@@ -87,14 +100,21 @@ while True:
         print(f"Incorrect answers: {player_stats['incorrect']}")
 
     player_names = list(players)
-    player_1_score = players[player_names[0]]["score"]
-    player_2_score = players[player_names[1]]["score"]
-    if player_1_score == player_2_score:
-        print("The game is a tie!")
-    elif player_1_score > player_2_score:
-        print(f"{player_names[0]} wins!")
+    if surrendered_by is not None:
+        winner = next(name for name in player_names if name != surrendered_by)
+        print(f"{winner} wins! {surrendered_by} surrendered.")
     else:
-        print(f"{player_names[1]} wins!")
+        player_1_score = players[player_names[0]]["score"]
+        player_2_score = players[player_names[1]]["score"]
+        if player_1_score == player_2_score:
+            print("The game is a tie!")
+        elif player_1_score > player_2_score:
+            print(f"{player_names[0]} wins!")
+        else:
+            print(f"{player_names[1]} wins!")
+
+    if surrendered_by is not None:
+        break
 
     while True:
         play_again = input("Would you like to play again? (Y/N): ").strip().upper()
