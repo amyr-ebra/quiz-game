@@ -16,6 +16,14 @@ questions = [
     }
 ]
 
+def get_valid_choices(options):
+    valid_choices = [
+        option.split(")", 1)[0].strip().upper()
+        for option in options
+    ]
+    return valid_choices
+
+
 while True:
     score = 0
     correct_answers = 0
@@ -26,10 +34,7 @@ while True:
         for option in question["options"]:
             print(option)
 
-        valid_choices = [
-            option.split(")", 1)[0].strip().upper()
-            for option in question["options"]
-        ]
+        valid_choices = get_valid_choices(question["options"])
 
         while True:
             user_answer = input(f"Please enter one of {', '.join(valid_choices)}: ").strip().upper()
@@ -43,7 +48,8 @@ while True:
             correct_answers += 1
             print(f"Correct! Points earned: {points_earned}")
         else:
-            points_earned = 0
+            points_earned = -2
+            score += points_earned
             incorrect_answers += 1
             print(f"Incorrect! Points earned: {points_earned}")
 
