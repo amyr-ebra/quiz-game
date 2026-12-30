@@ -28,6 +28,12 @@ def check_answer(user_answer, correct_answer):
     return user_answer == correct_answer
 
 
+def calculate_points(is_correct):
+    if is_correct:
+        return 10
+    return -2
+
+
 while True:
     score = 0
     correct_answers = 0
@@ -46,13 +52,14 @@ while True:
                 break
             print(f"Invalid choice. Please choose {', '.join(valid_choices)}.")
 
-        if check_answer(user_answer, question["answer"]):
-            points_earned = 10
+        is_correct = check_answer(user_answer, question["answer"])
+        points_earned = calculate_points(is_correct)
+
+        if is_correct:
             score += points_earned
             correct_answers += 1
             print(f"Correct! Points earned: {points_earned}")
         else:
-            points_earned = -2
             score += points_earned
             incorrect_answers += 1
             print(f"Incorrect! Points earned: {points_earned}")
