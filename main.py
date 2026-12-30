@@ -34,6 +34,20 @@ def calculate_points(is_correct):
     return -2
 
 
+players = {
+    "Player 1": {
+        "score": 0,
+        "correct": 0,
+        "incorrect": 0,
+    },
+    "Player 2": {
+        "score": 0,
+        "correct": 0,
+        "incorrect": 0,
+    },
+}
+
+
 while True:
     score = 0
     correct_answers = 0
