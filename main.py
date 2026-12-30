@@ -50,6 +50,21 @@ def get_player_summaries(players, maximum_score):
     return summaries
 
 
+def get_winner(players, surrendered_by):
+    player_names = list(players)
+    if surrendered_by is not None:
+        return next(name for name in player_names if name != surrendered_by)
+
+    player_1, player_2 = player_names
+    player_1_score = players[player_1]["score"]
+    player_2_score = players[player_2]["score"]
+    if player_1_score == player_2_score:
+        return None
+    if player_1_score > player_2_score:
+        return player_1
+    return player_2
+
+
 players = {
     "Player 1": {
         "score": 0,
@@ -132,19 +147,13 @@ while True:
         print(f"Correct answers: {summary['correct']}")
         print(f"Incorrect answers: {summary['incorrect']}")
 
-    player_names = list(players)
+    winner = get_winner(players, surrendered_by)
     if surrendered_by is not None:
-        winner = next(name for name in player_names if name != surrendered_by)
         print(f"{winner} wins! {surrendered_by} surrendered.")
+    elif winner is None:
+        print("The game is a tie!")
     else:
-        player_1_score = players[player_names[0]]["score"]
-        player_2_score = players[player_names[1]]["score"]
-        if player_1_score == player_2_score:
-            print("The game is a tie!")
-        elif player_1_score > player_2_score:
-            print(f"{player_names[0]} wins!")
-        else:
-            print(f"{player_names[1]} wins!")
+        print(f"{winner} wins!")
 
     if surrendered_by is not None:
         break
