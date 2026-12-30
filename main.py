@@ -1,3 +1,6 @@
+import time
+
+
 questions = [
     {
         "question": "Who is the best football player?",
@@ -53,6 +56,7 @@ while True:
 
     for question in questions:
         for player_name, player_stats in players.items():
+            turn_start_time = time.perf_counter()
             print(f"\n{player_name}'s turn:")
             print(question["question"])
             for option in question["options"]:
@@ -74,23 +78,38 @@ while True:
             if surrendered_by is not None:
                 break
 
+            response_time = time.perf_counter() - turn_start_time
             is_correct = check_answer(user_answer, question["answer"])
             points_earned = calculate_points(is_correct)
-            player_stats["score"] += points_earned
+            bonus_points = 0
+            if is_correct:
+                if response_time < 3:
+                    bonus_points = 5
+                elif response_time <= 5:
+                    bonus_points = 3
+                elif response_time <= 8:
+                    bonus_points = 1
+
+            total_points_earned = points_earned + bonus_points
+            player_stats["score"] += total_points_earned
 
             if is_correct:
                 player_stats["correct"] += 1
-                print(f"Correct! Points earned: {points_earned}")
+                print("Correct!")
             else:
                 player_stats["incorrect"] += 1
-                print(f"Incorrect! Points earned: {points_earned}")
+                print("Incorrect!")
 
+            print(f"Response time: {response_time:.2f} seconds")
+            bonus_unit = "point" if bonus_points == 1 else "points"
+            print(f"Speed bonus: {bonus_points} {bonus_unit}")
+            print(f"Total points earned: {total_points_earned}")
             print(f"{player_name}'s current total score: {player_stats['score']}")
 
         if surrendered_by is not None:
             break
 
-    maximum_score = len(questions) * 10
+    maximum_score = len(questions) * 15
     print("\nFinal summaries:")
     for player_name, player_stats in players.items():
         print(f"\n{player_name}:")
