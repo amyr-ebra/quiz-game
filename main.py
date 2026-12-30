@@ -65,6 +65,13 @@ def get_winner(players, surrendered_by):
     return player_2
 
 
+def reset_player_stats(players):
+    for player_stats in players.values():
+        player_stats["score"] = 0
+        player_stats["correct"] = 0
+        player_stats["incorrect"] = 0
+
+
 players = {
     "Player 1": {
         "score": 0,
@@ -168,7 +175,4 @@ while True:
         print("Goodbye!")
         break
 
-    for player_stats in players.values():
-        player_stats["score"] = 0
-        player_stats["correct"] = 0
-        player_stats["incorrect"] = 0
+    reset_player_stats(players)
