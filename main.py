@@ -24,6 +24,10 @@ def get_valid_choices(options):
     return valid_choices
 
 
+def check_answer(user_answer, correct_answer):
+    return user_answer == correct_answer
+
+
 while True:
     score = 0
     correct_answers = 0
@@ -42,7 +46,7 @@ while True:
                 break
             print(f"Invalid choice. Please choose {', '.join(valid_choices)}.")
 
-        if user_answer == question["answer"]:
+        if check_answer(user_answer, question["answer"]):
             points_earned = 10
             score += points_earned
             correct_answers += 1
