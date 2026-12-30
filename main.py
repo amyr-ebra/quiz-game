@@ -37,6 +37,19 @@ def calculate_points(is_correct):
     return -2
 
 
+def get_player_summaries(players, maximum_score):
+    summaries = []
+    for player_name, player_stats in players.items():
+        summaries.append({
+            "player_name": player_name,
+            "score": player_stats["score"],
+            "maximum_score": maximum_score,
+            "correct": player_stats["correct"],
+            "incorrect": player_stats["incorrect"],
+        })
+    return summaries
+
+
 players = {
     "Player 1": {
         "score": 0,
@@ -111,12 +124,13 @@ while True:
 
     maximum_score = len(questions) * 15
     print("\nFinal summaries:")
-    for player_name, player_stats in players.items():
-        print(f"\n{player_name}:")
-        print(f"Total score: {player_stats['score']}")
-        print(f"Maximum possible score: {maximum_score}")
-        print(f"Correct answers: {player_stats['correct']}")
-        print(f"Incorrect answers: {player_stats['incorrect']}")
+    player_summaries = get_player_summaries(players, maximum_score)
+    for summary in player_summaries:
+        print(f"\n{summary['player_name']}:")
+        print(f"Total score: {summary['score']}")
+        print(f"Maximum possible score: {summary['maximum_score']}")
+        print(f"Correct answers: {summary['correct']}")
+        print(f"Incorrect answers: {summary['incorrect']}")
 
     player_names = list(players)
     if surrendered_by is not None:
