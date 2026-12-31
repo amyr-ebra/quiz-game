@@ -37,6 +37,18 @@ def calculate_points(is_correct):
     return -2
 
 
+def calculate_speed_bonus(is_correct, response_time):
+    if not is_correct:
+        return 0
+    if response_time < 3:
+        return 5
+    if response_time <= 5:
+        return 3
+    if response_time <= 8:
+        return 1
+    return 0
+
+
 def get_player_summaries(players, maximum_score):
     summaries = []
     for player_name, player_stats in players.items():
@@ -116,14 +128,7 @@ while True:
             response_time = time.perf_counter() - turn_start_time
             is_correct = check_answer(user_answer, question["answer"])
             points_earned = calculate_points(is_correct)
-            bonus_points = 0
-            if is_correct:
-                if response_time < 3:
-                    bonus_points = 5
-                elif response_time <= 5:
-                    bonus_points = 3
-                elif response_time <= 8:
-                    bonus_points = 1
+            bonus_points = calculate_speed_bonus(is_correct, response_time)
 
             total_points_earned = points_earned + bonus_points
             player_stats["score"] += total_points_earned
