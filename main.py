@@ -92,6 +92,90 @@ def reset_player_stats(players):
         player_stats["incorrect"] = 0
 
 
+def play_game(questions, players):
+    while True:
+        surrendered_by = None
+
+        for question in questions:
+            for player_name, player_stats in players.items():
+                turn_start_time = time.perf_counter()
+                print(f"\n{player_name}'s turn:")
+                print(question["question"])
+                for option in question["options"]:
+                    print(option)
+
+                valid_choices = get_valid_choices(question["options"])
+
+                while True:
+                    user_answer = input(
+                        f"Please enter one of {', '.join(valid_choices)}, or S to surrender: "
+                    ).strip().upper()
+                    if user_answer == "S":
+                        surrendered_by = player_name
+                        break
+                    if user_answer in valid_choices:
+                        break
+                    print(f"Invalid choice. Please choose {', '.join(valid_choices)}.")
+
+                if surrendered_by is not None:
+                    break
+
+                response_time = time.perf_counter() - turn_start_time
+                is_correct = check_answer(user_answer, question["answer"])
+                points_earned = calculate_points(is_correct)
+                bonus_points = calculate_speed_bonus(is_correct, response_time)
+
+                total_points_earned = points_earned + bonus_points
+                update_player_stats(player_stats, is_correct, total_points_earned)
+
+                if is_correct:
+                    print("Correct!")
+                else:
+                    print("Incorrect!")
+
+                print(f"Response time: {response_time:.2f} seconds")
+                bonus_unit = "point" if bonus_points == 1 else "points"
+                print(f"Speed bonus: {bonus_points} {bonus_unit}")
+                print(f"Total points earned: {total_points_earned}")
+                print(f"{player_name}'s current total score: {player_stats['score']}")
+
+            if surrendered_by is not None:
+                break
+
+        maximum_score = len(questions) * 15
+        print("\nFinal summaries:")
+        player_summaries = get_player_summaries(players, maximum_score)
+        for summary in player_summaries:
+            print(f"\n{summary['player_name']}:")
+            print(f"Total score: {summary['score']}")
+            print(f"Maximum possible score: {summary['maximum_score']}")
+            print(f"Correct answers: {summary['correct']}")
+            print(f"Incorrect answers: {summary['incorrect']}")
+
+        winner = get_winner(players, surrendered_by)
+        if surrendered_by is not None:
+            print(f"{winner} wins! {surrendered_by} surrendered.")
+        elif winner is None:
+            print("The game is a tie!")
+        else:
+            print(f"{winner} wins!")
+
+        if surrendered_by is not None:
+            break
+
+        while True:
+            play_again = input("Would you like to play again? (Y/N): ").strip().upper()
+            if play_again in ("Y", "N"):
+                break
+            print("Invalid response. Please enter Y or N.")
+
+        if play_again == "N":
+            print("Goodbye!")
+            break
+
+        reset_player_stats(players)
+
+
 players = {
     "Player 1": {
         "score": 0,
@@ -105,85 +189,4 @@ players = {
     },
 }
 
-
-while True:
-    surrendered_by = None
-
-    for question in questions:
-        for player_name, player_stats in players.items():
-            turn_start_time = time.perf_counter()
-            print(f"\n{player_name}'s turn:")
-            print(question["question"])
-            for option in question["options"]:
-                print(option)
-
-            valid_choices = get_valid_choices(question["options"])
-
-            while True:
-                user_answer = input(
-                    f"Please enter one of {', '.join(valid_choices)}, or S to surrender: "
-                ).strip().upper()
-                if user_answer == "S":
-                    surrendered_by = player_name
-                    break
-                if user_answer in valid_choices:
-                    break
-                print(f"Invalid choice. Please choose {', '.join(valid_choices)}.")
-
-            if surrendered_by is not None:
-                break
-
-            response_time = time.perf_counter() - turn_start_time
-            is_correct = check_answer(user_answer, question["answer"])
-            points_earned = calculate_points(is_correct)
-            bonus_points = calculate_speed_bonus(is_correct, response_time)
-
-            total_points_earned = points_earned + bonus_points
-            update_player_stats(player_stats, is_correct, total_points_earned)
-
-            if is_correct:
-                print("Correct!")
-            else:
-                print("Incorrect!")
-
-            print(f"Response time: {response_time:.2f} seconds")
-            bonus_unit = "point" if bonus_points == 1 else "points"
-            print(f"Speed bonus: {bonus_points} {bonus_unit}")
-            print(f"Total points earned: {total_points_earned}")
-            print(f"{player_name}'s current total score: {player_stats['score']}")
-
-        if surrendered_by is not None:
-            break
-
-    maximum_score = len(questions) * 15
-    print("\nFinal summaries:")
-    player_summaries = get_player_summaries(players, maximum_score)
-    for summary in player_summaries:
-        print(f"\n{summary['player_name']}:")
-        print(f"Total score: {summary['score']}")
-        print(f"Maximum possible score: {summary['maximum_score']}")
-        print(f"Correct answers: {summary['correct']}")
-        print(f"Incorrect answers: {summary['incorrect']}")
-
-    winner = get_winner(players, surrendered_by)
-    if surrendered_by is not None:
-        print(f"{winner} wins! {surrendered_by} surrendered.")
-    elif winner is None:
-        print("The game is a tie!")
-    else:
-        print(f"{winner} wins!")
-
-    if surrendered_by is not None:
-        break
-
-    while True:
-        play_again = input("Would you like to play again? (Y/N): ").strip().upper()
-        if play_again in ("Y", "N"):
-            break
-        print("Invalid response. Please enter Y or N.")
-
-    if play_again == "N":
-        print("Goodbye!")
-        break
-
-    reset_player_stats(players)
+play_game(questions, players)
