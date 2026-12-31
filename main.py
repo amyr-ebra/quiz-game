@@ -49,6 +49,14 @@ def calculate_speed_bonus(is_correct, response_time):
     return 0
 
 
+def update_player_stats(player_stats, is_correct, total_points_earned):
+    player_stats["score"] += total_points_earned
+    if is_correct:
+        player_stats["correct"] += 1
+    else:
+        player_stats["incorrect"] += 1
+
+
 def get_player_summaries(players, maximum_score):
     summaries = []
     for player_name, player_stats in players.items():
@@ -131,13 +139,11 @@ while True:
             bonus_points = calculate_speed_bonus(is_correct, response_time)
 
             total_points_earned = points_earned + bonus_points
-            player_stats["score"] += total_points_earned
+            update_player_stats(player_stats, is_correct, total_points_earned)
 
             if is_correct:
-                player_stats["correct"] += 1
                 print("Correct!")
             else:
-                player_stats["incorrect"] += 1
                 print("Incorrect!")
 
             print(f"Response time: {response_time:.2f} seconds")
